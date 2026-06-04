@@ -18,8 +18,8 @@ body {
   font-family: 'Inter', system-ui, -apple-system, Segoe UI, sans-serif;
   color: var(--black-900);
   background: var(--bg-page);
-  min-width: 1440px;
 }
+img { max-width: 100%; height: auto; }
 a { color: inherit; text-decoration: none; }
 ul { list-style: none; margin: 0; padding: 0; }
 button { font: inherit; cursor: pointer; }
@@ -277,3 +277,81 @@ button { font: inherit; cursor: pointer; }
   gap: 16px;
 }
 .payment-marks img { display: block; height: 20px; width: auto; }
+
+/* ---------- Responsive ---------- */
+
+/* Tablet landscape and below: tighten horizontal padding, drop the Arabic nav items first */
+@media (max-width: 1200px) {
+  .header-inner,
+  .page-container { padding-left: 48px; padding-right: 48px; }
+  .footer-inner { padding-left: 48px; padding-right: 48px; }
+  .header-left { gap: 24px; }
+  .main-nav { gap: 16px; }
+  .main-nav .nav-item[dir="rtl"] { display: none; }
+  .footer-links { gap: 64px; }
+}
+
+/* Tablet: stack sidebar above content, wrap footer links */
+@media (max-width: 960px) {
+  .site-footer { padding: 16px; }
+  .footer-inner { padding: 40px 32px 24px; gap: 40px; }
+  .header-inner,
+  .page-container { padding-left: 24px; padding-right: 24px; }
+  .page { padding: 32px 0 40px; }
+  .page-container { gap: 32px; }
+
+  .content-row {
+    flex-direction: column;
+    gap: 24px;
+  }
+  .side-nav {
+    width: 100%;
+    align-self: stretch;
+  }
+  .empty-state { padding: 40px 16px; }
+
+  .footer-top { flex-direction: column; gap: 40px; }
+  .footer-brand { width: 100%; }
+  .footer-links {
+    justify-content: flex-start;
+    gap: 48px;
+    flex-wrap: wrap;
+  }
+}
+
+/* Small tablet / large phone: trim header nav further */
+@media (max-width: 768px) {
+  .header-inner { padding-top: 12px; padding-bottom: 12px; gap: 16px; }
+  .main-nav { display: none; }
+  .icon-btn { width: 40px; height: 40px; }
+  .avatar--sm { width: 40px; height: 40px; font-size: 16px; }
+  .footer-bottom {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 16px;
+  }
+  .payment-marks { flex-wrap: wrap; }
+}
+
+/* Phone */
+@media (max-width: 520px) {
+  .header-inner,
+  .page-container,
+  .footer-inner { padding-left: 16px; padding-right: 16px; }
+  .footer-inner { padding-top: 32px; }
+
+  .user-row { gap: 16px; }
+  .user-name { font-size: 16px; line-height: 24px; }
+  .user-phone { font-size: 14px; }
+  .avatar--lg { width: 48px; height: 48px; font-size: 18px; }
+  .edit-btn { width: 48px; height: 48px; }
+
+  .empty-text h1 { font-size: 24px; line-height: 32px; }
+  .empty-text p { font-size: 16px; line-height: 24px; }
+  .btn-primary { padding: 0 32px; width: 100%; max-width: 320px; }
+  .empty-img { width: 180px; height: auto; }
+
+  .footer-col h3 { font-size: 20px; line-height: 28px; }
+  .footer-links { gap: 32px; }
+  .market-buttons { flex-wrap: wrap; }
+}
